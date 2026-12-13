@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jakub Żarkiewicz — Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0f1a; --bg2:#0d1422; --card:#111a2b; --card2:#142036;
+  --line:rgba(148,163,184,.14); --line2:rgba(94,234,212,.28);
+  --ink:#f1f5f9; --body:#b6c2d3; --muted:#7c8aa0;
+  --accent:#2dd4bf; --accent-l:#5eead4; --navy:#0f1b2d;
+  --serif:'Instrument Serif', Georgia, serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 600px at 85% -10%, rgba(45,212,191,.10), transparent 60%),
+                   radial-gradient(900px 500px at -10% 20%, rgba(59,130,246,.08), transparent 60%);}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:inherit}
+
+/* nav */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink);letter-spacing:.02em;font-size:15px}
+.mono{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-size:20px;color:var(--accent-l);
+  border:1px solid var(--line2);background:linear-gradient(145deg, rgba(45,212,191,.14), rgba(15,27,45,.6))}
+.navlinks{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{color:var(--accent-l)}
+
+/* hero */
+.hero{padding:96px 0 84px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-l);font-weight:600}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--accent)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,112px);line-height:.98;color:var(--ink);letter-spacing:-.01em;margin:22px 0 18px}
+.role{font-size:clamp(18px,2.2vw,24px);color:var(--ink);font-weight:500}
+.role span{color:var(--muted);font-weight:400}
+.lede{max-width:640px;margin-top:22px;font-size:18px;color:var(--body)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--body);background:rgba(17,26,43,.6)}
+.pill b{color:var(--ink);font-weight:600}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:38px;flex-wrap:wrap}
+.kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:10px}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,50px);line-height:1.05;color:var(--ink)}
+.snote{color:var(--muted);font-size:14.5px;max-width:360px}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cap{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:28px 26px;transition:.25s}
+.cap:hover{border-color:var(--line2);transform:translateY(-2px)}
+.cap .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:rgba(45,212,191,.10);border:1px solid var(--line2)}
+.cap .ico svg{width:21px;height:21px;stroke:var(--accent-l);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cap h3{color:var(--ink);font-size:18px;font-weight:600;margin-bottom:8px}
+.cap p{font-size:15px;color:var(--body)}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);padding:26px 24px 22px;min-height:270px;
+  display:flex;flex-direction:column;background:var(--card);transition:.25s}
+.tile:hover{border-color:var(--line2);transform:translateY(-2px)}
+.tile::before{content:"";position:absolute;inset:0;opacity:.9;pointer-events:none}
+.tile.span2{grid-column:span 2}
+.tile>*{position:relative}
+.tile .num{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--accent-l);opacity:.85;margin-bottom:auto}
+.tile .cat{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:26px 0 6px}
+.tile h3{color:var(--ink);font-size:21px;font-weight:600;line-height:1.25;margin-bottom:8px}
+.tile p{font-size:14.5px;color:var(--body)}
+.tag{align-self:flex-start;margin-top:16px;font-size:12.5px;font-weight:600;color:var(--accent-l);border:1px solid var(--line2);border-radius:999px;padding:4px 11px;background:rgba(10,15,26,.45)}
+.tag.dev{color:#fcd34d;border-color:rgba(252,211,77,.35)}
+.a1::before{background:radial-gradient(420px 220px at 100% 0%, rgba(45,212,191,.20), transparent 65%)}
+.a2::before{background:radial-gradient(300px 200px at 100% 0%, rgba(99,102,241,.22), transparent 65%)}
+.a3::before{background:radial-gradient(300px 200px at 100% 0%, rgba(56,189,248,.18), transparent 65%)}
+.a4::before{background:radial-gradient(300px 200px at 100% 0%, rgba(244,114,182,.16), transparent 65%)}
+.a5::before{background:radial-gradient(300px 200px at 100% 0%, rgba(251,191,36,.14), transparent 65%)}
+.a6::before{background:radial-gradient(300px 200px at 100% 0%, rgba(52,211,153,.18), transparent 65%)}
+.mystery{margin-top:26px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14.5px;font-style:italic;font-family:var(--serif);font-size:19px}
+.mystery::before,.mystery::after{content:"";height:1px;flex:1;background:var(--line)}
+
+/* career */
+.tl{position:relative;margin-left:6px;padding-left:30px;border-left:1px solid var(--line)}
+.tl .item{position:relative;padding:0 0 34px}
+.tl .item:last-child{padding-bottom:0}
+.tl .item::before{content:"";position:absolute;left:-36px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.tl .item.now::before{background:var(--accent);box-shadow:0 0 0 5px rgba(45,212,191,.15)}
+.tl .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.tl h3{color:var(--ink);font-size:19px;font-weight:600}
+.tl .org{color:var(--accent-l);font-weight:500}
+.tl .when{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl p{margin-top:6px;font-size:15px;max-width:760px}
+.edu{margin-top:34px;padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:var(--bg2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.edu b{color:var(--ink);font-weight:600}
+.edu span{color:var(--muted)}
+
+/* principles */
+.principles{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pr{padding:26px 24px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--bg2))}
+.pr .n{font-family:var(--serif);font-size:34px;color:var(--accent-l);line-height:1;margin-bottom:16px}
+.pr h3{color:var(--ink);font-size:17px;font-weight:600;margin-bottom:8px}
+.pr p{font-size:14.5px}
+
+/* contact */
+.contact{padding:80px 0 60px}
+.cta{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line2);padding:56px 48px;text-align:center;
+  background:radial-gradient(700px 300px at 50% 0%, rgba(45,212,191,.16), transparent 70%), linear-gradient(180deg,var(--card),var(--bg2))}
+.cta h2{margin-bottom:14px}
+.cta p{max-width:560px;margin:0 auto;font-size:17px}
+.placeholder{display:inline-block;margin-top:28px;padding:12px 22px;border-radius:12px;border:1px dashed var(--line2);color:var(--accent-l);font-weight:600;letter-spacing:.02em;background:rgba(10,15,26,.5)}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13.5px}
+
+/* responsive */
+@media (max-width:980px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .caps{grid-template-columns:repeat(2,1fr)}
+  .principles{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:620px){
+  .wrap{padding:0 20px}
+  .navlinks{display:none}
+  .hero{padding:64px 0 56px}
+  section{padding:54px 0}
+  .grid,.caps,.principles{grid-template-columns:1fr}
+  .tile.span2{grid-column:auto}
+  .tile{min-height:0}
+  .cta{padding:40px 22px}
+}
+
+/* print / PDF */
+@media print{
+  @page{size:A4;margin:12mm 0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:13px}
+  .wrap{max-width:none;padding:0 14mm}
+  .navlinks{display:none}
+  .hero{padding:34px 0 40px}
+  h1{font-size:78px}
+  section{padding:34px 0;break-inside:auto}
+  .shead{margin-bottom:22px}
+  .cap,.tile,.pr,.tl .item,.edu,.cta{break-inside:avoid}
+  .cap:hover,.tile:hover{transform:none}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .tile.span2{grid-column:span 2}
+  .tile{min-height:0}
+  .caps{grid-template-columns:repeat(3,1fr)}
+  .principles{grid-template-columns:repeat(4,1fr)}
+  .contact{padding:36px 0 24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav">
+    <div class="logo"><div class="mono">JŻ</div>Jakub Żarkiewicz</div>
+    <div class="navlinks">
+      <a href="#build">What I build</a>
+      <a href="#work">Selected work</a>
+      <a href="#career">Career</a>
+      <a href="#principles">How I work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">Portfolio · Selected work</div>
+    <h1>Jakub<br>Żarkiewicz</h1>
+    <div class="role">Founder &amp; AI Operations Architect <span>|</span> Sales &amp; Growth</div>
+    <p class="lede">I build AI-driven operations, products and growth engines for businesses, and I bring a sales leader's eye for what actually moves revenue. This page is a glimpse of the range. The rest is best told in conversation.</p>
+    <div class="meta">
+      <div class="pill"><b>Based in Poland</b> · working remotely worldwide</div>
+      <div class="pill"><b>English &amp; Polish</b> · bilingual</div>
+      
+      <div class="pill"><b>Open to</b> remote AI solutions, AI operations &amp; GTM leadership roles</div>
+    </div>
+  </header>
+
+  <section id="build">
+    <div class="shead">
+      <div><div class="kicker">What I build</div><h2>Capability across the whole business</h2></div>
+      <p class="snote">From the AI behind the scenes to the sales conversation in front of the customer.</p>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16M12 11.5l5.5 4.5"/></svg></div>
+        <h3>AI operations</h3>
+        <p>Coordinating teams of specialised AI agents that take everyday business work off people's plates.</p>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="18" cy="12" r="2"/></svg></div>
+        <h3>AI solutions &amp; automation</h3>
+        <p>Practical AI workflows and CRM automation designed around how a business really runs.</p>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="m7 15 4-5 3 3 5-7"/></svg></div>
+        <h3>Sales, GTM &amp; growth</h3>
+        <p>Go-to-market, pipeline and growth programmes, led with years of hands-on B2B sales experience.</p>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9 5 4h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>E-commerce &amp; SEO</h3>
+        <p>Online stores, search visibility and marketplace selling for product businesses.</p>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 5.6L20 10l-4.6 3.8L16.8 20 12 16.8 7.2 20l1.4-6.2L4 10l5.8-1.4z"/></svg></div>
+        <h3>Creative content &amp; design</h3>
+        <p>Visual design, marketing visuals and animated content that give brands a distinctive voice.</p>
+      </div>
+      <div class="cap">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></div>
+        <h3>Private AI lab</h3>
+        <p>My own on-premise AI infrastructure for language, image and speech work, kept fully private.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="shead">
+      <div><div class="kicker">Selected work</div><h2>A glimpse of the range</h2></div>
+      <p class="snote">Each project is described by what it is and who it serves, not by how it is made.</p>
+    </div>
+    <div class="grid">
+
+      <article class="tile span2 a1">
+        <div class="num">01</div>
+        <div class="cat">AI studio · Founder</div>
+        <h3>ZarkDev</h3>
+        <p>My digital growth studio, serving small and mid-sized client businesses with e-commerce, SEO, CRM automation and AI workflows. Backed by a team of 30+ AI agents.</p>
+        <span class="tag">Growth for client businesses</span>
+      </article>
+
+      <article class="tile a2">
+        <div class="num">02</div>
+        <div class="cat">Multi-agent operations</div>
+        <h3>An AI team across businesses</h3>
+        <p>Specialised AI agents covering marketing, social media, lead generation, documents, research and quantitative trading research, coordinated under one project manager.</p>
+        <span class="tag">Scale without headcount</span>
+      </article>
+
+      <article class="tile a3">
+        <div class="num">03</div>
+        <div class="cat">Infrastructure</div>
+        <h3>Private, on-premise AI lab</h3>
+        <p>My own AI hardware running language, image generation and editing, and speech transcription privately, on my terms.</p>
+        <span class="tag">Private by design</span>
+      </article>
+
+      <article class="tile a6">
+        <div class="num">04</div>
+        <div class="cat">E-commerce</div>
+        <h3>Towar na festyny</h3>
+        <p>A Polish wholesale shop for party and festival goods, also selling through the Temu and TikTok Shop marketplaces.</p>
+        <span class="tag">Multi-channel retail</span>
+      </article>
+
+      <article class="tile a5">
+        <div class="num">05</div>
+        <div class="cat">Own products</div>
+        <h3>merge.email &amp; Fox &amp; Sheep</h3>
+        <p>Products of my own: merge.email, a software product, and Fox &amp; Sheep, a game. Two very different creative outlets.</p>
+        <span class="tag">Built from scratch</span>
+      </article>
+
+      <article class="tile a4">
+        <div class="num">06</div>
+        <div class="cat">Creative</div>
+        <h3>Animated reels &amp; visuals</h3>
+        <p>AI-assisted short animated cartoon reels and marketing visuals for brands and campaigns.</p>
+        <span class="tag">Storytelling that stands out</span>
+      </article>
+
+      <article class="tile a5">
+        <div class="num">07</div>
+        <div class="cat">Design &amp; sales</div>
+        <h3>Regal Drapes</h3>
+        <p>Design and sales for a luxury custom drapery business, where taste, detail and the customer conversation meet.</p>
+        <span class="tag">Luxury client experience</span>
+      </article>
+
+      <article class="tile span2 a3">
+        <div class="num">08</div>
+        <div class="cat">Design &amp; technical</div>
+        <h3>PWArt Modular Homes</h3>
+        <p>A modular homes business I run, including the technical drawings behind each home.</p>
+        <span class="tag">From concept to detail</span>
+      </article>
+
+      <article class="tile span2 a2">
+        <div class="num">09</div>
+        <div class="cat">Education · In development</div>
+        <h3>Automating your know-how</h3>
+        <p>A course in development on turning the knowledge inside your videos and PDFs into something that works for you.</p>
+        <span class="tag dev">In development</span>
+      </article>
+
+    </div>
+    <div class="mystery">Details available in conversation</div>
+    
+  </section>
+
+  <section id="career">
+    <div class="shead">
+      <div><div class="kicker">Career</div><h2>Sales roots, AI direction</h2></div>
+    </div>
+    <div class="tl">
+      <div class="item now">
+        <div class="row"><h3>Founder &amp; AI Operations Architect · <span class="org">ZarkDev</span></h3><div class="when">02/2026 – Present</div></div>
+        <p>Leading a team of 30+ AI agents and delivering e-commerce, SEO, CRM automation and AI workflows for client businesses.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Director of Sales · <span class="org">Klimado</span></h3><div class="when">07/2024 – 01/2026</div></div>
+        <p>ESG SaaS. Promoted from Senior Sales Agent; drove go-to-market with 3,000+ companies signing up.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Business Development Executive · <span class="org">Bluebash</span></h3><div class="when">04/2022 – 01/2024</div></div>
+        <p>Business development and sales across EU and UK markets.</p>
+      </div>
+      <div class="item">
+        <div class="row"><h3>Project Co-ordinator · <span class="org">Indusvent</span></h3><div class="when">02/2020 – 04/2022</div></div>
+        <p>Coordinating technical projects and drawings from customer input through to delivery.</p>
+      </div>
+    </div>
+    <div class="edu"><div><b>BSc (Hons) Architectural Technology</b> · <span>Edinburgh Napier University</span></div><span>Technical grounding in design and detail</span></div>
+  </section>
+
+  <section id="principles">
+    <div class="shead">
+      <div><div class="kicker">How I work</div><h2>Principles, not process</h2></div>
+    </div>
+    <div class="principles">
+      <div class="pr"><div class="n">01</div><h3>Outcomes first</h3><p>Every project starts from the business result it should produce, not from the technology.</p></div>
+      <div class="pr"><div class="n">02</div><h3>Sales-minded</h3><p>Years in B2B sales keep the focus on customers, pipeline and revenue.</p></div>
+      <div class="pr"><div class="n">03</div><h3>Breadth with ownership</h3><p>Comfortable moving between AI, commerce, design and sales, and owning the result end to end.</p></div>
+      <div class="pr"><div class="n">04</div><h3>Discretion</h3><p>Client work and methods stay confidential. Trust is part of the delivery.</p></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" style="border-top:1px solid var(--line)">
+    <div class="cta">
+      <div class="kicker">Contact</div>
+      <h2>Curious about the rest?</h2>
+      <p>Happy to talk through any of the work above, and how it could apply to your team.</p>
+      
+      <div class="contact-links"><a href="mailto:jacob@zarkdev.com">jacob@zarkdev.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/jakubzarkiewicz" target="_blank" rel="noopener">linkedin.com/in/jakubzarkiewicz</a></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Jakub Żarkiewicz</span>
+    <span>Poland · Remote · English &amp; Polish</span>
+  </footer>
+
+</div>
+</body>
+</html>
